@@ -1,31 +1,21 @@
 import DOMPurify from 'dompurify'
+import { sanitizeValue, sanitizeUrl } from './sanitize';
 
 const logoUrl = 'https://via.placeholder.com/100x100.png?text=Logo';
 const linkedinIcon = 'https://cdn-icons-png.flaticon.com/32/174/174857.png';
 const facebookIcon = 'https://cdn-icons-png.flaticon.com/32/733/733547.png';
 const instagramIcon = 'https://cdn-icons-png.flaticon.com/32/2111/2111463.png';
 
-const sanitizeValue = (value) => {
-  if (!value) return '';
-  return String(value)
-    .trim()
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#039;');
-};
-
 export function generateSignatureHtml(data) {
   const fullName = sanitizeValue(data.fullName) || 'Nombre Apellido';
   const title = sanitizeValue(data.title) || 'Cargo profesional';
   const email = sanitizeValue(data.email) || 'correo@empresa.com';
   const phone = sanitizeValue(data.phone) || '+56 9 1234 5678';
-  const website = sanitizeValue(data.website) || 'www.empresa.com';
-  const logoUrlValue = sanitizeValue(data.logoUrl) || logoUrl;
-  const linkedin = sanitizeValue(data.linkedin);
-  const facebook = sanitizeValue(data.facebook);
-  const instagram = sanitizeValue(data.instagram);
+  const website = sanitizeUrl(data.website) || 'www.empresa.com';
+  const logoUrlValue = sanitizeUrl(data.logoUrl) || logoUrl;
+  const linkedin = sanitizeUrl(data.linkedin);
+  const facebook = sanitizeUrl(data.facebook);
+  const instagram = sanitizeUrl(data.instagram);
 
   const socialLinks = [];
 
@@ -80,12 +70,6 @@ ${socialLinks.length > 0 ? socialLinks.join('\n') : '                          <
       </td>
     </tr>
   </table>`;
-
-  const html = `
-  <table>
-    ...
-  </table>
-`;
 
   return DOMPurify.sanitize(html, {
     ALLOWED_TAGS: [
