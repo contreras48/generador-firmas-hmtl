@@ -1,6 +1,6 @@
 import styles from './HtmlOutput.module.css';
 
-function HtmlOutput({ html }) {
+export function HtmlOutput({ html }) {
   return (
     <div className={styles.outputCard}>
       <h3 className={styles.title}>HTML generado</h3>
@@ -8,5 +8,3 @@ function HtmlOutput({ html }) {
     </div>
   );
 }
-
-export default HtmlOutput;

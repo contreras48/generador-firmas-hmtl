@@ -2,7 +2,7 @@ import { isValidEmail, isValidUrl, isValidPhone } from '../../utils/validators.j
 
 import styles from './Form.module.css';
 
-function Form({ data, onChange, onReset }) {
+export function Form({ data, onChange, onReset }) {
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -150,5 +150,3 @@ function Form({ data, onChange, onReset }) {
     </div>
   );
 }
-
-export default Form;

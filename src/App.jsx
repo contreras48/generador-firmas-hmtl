@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import Form from './components/Form/Form.jsx';
-import SignaturePreview from './components/SignaturePreview/SignaturePreview.jsx';
-import HtmlOutput from './components/HtmlOutput/HtmlOutput.jsx';
-import Buttons from './components/Buttons/Buttons.jsx';
+import { Form } from './components/Form/Form.jsx';
+import { SignaturePreview } from './components/SignaturePreview/SignaturePreview.jsx';
+import { HtmlOutput } from './components/HtmlOutput/HtmlOutput.jsx';
+import { Buttons } from './components/Buttons/Buttons.jsx';
 import { generateSignatureHtml } from './utils/generateSignatureHtml.js';
 import styles from './App.module.css';
 
@@ -19,7 +19,7 @@ const initialData = {
   instagram: '',
 };
 
-function App() {
+export function App() {
   const [formData, setFormData] = useState(initialData);
   const [copyMessage, setCopyMessage] = useState('');
   const [darkMode, setDarkMode] = useState(false);
@@ -77,4 +77,3 @@ function App() {
   );
 }
 
-export default App;

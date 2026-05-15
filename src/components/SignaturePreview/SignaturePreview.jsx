@@ -1,13 +1,8 @@
 import { useMemo } from 'react';
 import styles from './SignaturePreview.module.css';
 
-function extractBodyContent(html) {
-  const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-  return bodyMatch ? bodyMatch[1] : html;
-}
-
-function SignaturePreview({ html }) {
-  const previewHtml = useMemo(() => extractBodyContent(html), [html]);
+export function SignaturePreview({ html }) {
+  const previewHtml = useMemo(() => html, [html]);
 
   return (
     <div className={styles.previewCard}>
@@ -16,5 +11,3 @@ function SignaturePreview({ html }) {
     </div>
   );
 }
-
-export default SignaturePreview;

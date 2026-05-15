@@ -1,6 +1,6 @@
 import styles from './Buttons.module.css';
 
-function Buttons({ html, onCopy }) {
+export function Buttons({ html, onCopy }) {
   const handleDownload = () => {
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -24,5 +24,3 @@ function Buttons({ html, onCopy }) {
     </div>
   );
 }
-
-export default Buttons;
