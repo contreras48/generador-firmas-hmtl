@@ -1,6 +1,9 @@
+import { isValidEmail, isValidUrl, isValidPhone } from '../../utils/validators.js'
+
 import styles from './Form.module.css';
 
 function Form({ data, onChange, onReset }) {
+
   const handleChange = (event) => {
     const { name, value } = event.target;
     onChange({
@@ -9,7 +12,15 @@ function Form({ data, onChange, onReset }) {
     });
   };
 
-  const emailValid = data.email === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
+  const validations = {
+    email: isValidEmail(data.email),
+    phone: isValidPhone(data.phone),
+    website: isValidUrl(data.website),
+    logoUrl: isValidUrl(data.logoUrl),
+    linkedin: isValidUrl(data.linkedin),
+    facebook: isValidUrl(data.facebook),
+    instagram: isValidUrl(data.instagram),
+  };
 
   return (
     <div className={styles.formWrapper}>
@@ -51,19 +62,20 @@ function Form({ data, onChange, onReset }) {
             onChange={handleChange}
             placeholder="ejemplo@empresa.com"
           />
-          {!emailValid && <span className={styles.error}>Ingresa un correo válido</span>}
+          {!validations.email && <span className={styles.error}>Ingresa un correo válido</span>}
         </label>
 
         <label className={styles.label}>
           Teléfono
           <input
             className={styles.input}
-            type="text"
+            type="tel"
             name="phone"
             value={data.phone}
             onChange={handleChange}
             placeholder="+56 9 1234 5678"
           />
+          {!validations.phone && <span className={styles.error}>Ingresa un número de telefono válido</span>}
         </label>
 
         <label className={styles.label}>
@@ -76,6 +88,7 @@ function Form({ data, onChange, onReset }) {
             onChange={handleChange}
             placeholder="https://www.empresa.com"
           />
+          {!validations.website && <span className={styles.error}>Ingresa una url válida</span>}
         </label>
 
         <label className={styles.label}>
@@ -88,6 +101,7 @@ function Form({ data, onChange, onReset }) {
             onChange={handleChange}
             placeholder="https://www.empresa.com/logo.png"
           />
+          {!validations.logoUrl && <span className={styles.error}>Ingresa una url válida</span>}
         </label>
 
         <label className={styles.label}>
@@ -100,6 +114,7 @@ function Form({ data, onChange, onReset }) {
             onChange={handleChange}
             placeholder="https://www.linkedin.com/in/usuario"
           />
+          {!validations.linkedin && <span className={styles.error}>Ingresa una url válida</span>}
         </label>
 
         <label className={styles.label}>
@@ -112,6 +127,7 @@ function Form({ data, onChange, onReset }) {
             onChange={handleChange}
             placeholder="https://www.facebook.com/usuario"
           />
+          {!validations.facebook && <span className={styles.error}>Ingresa una url válida</span>}
         </label>
 
         <label className={styles.label}>
@@ -124,6 +140,7 @@ function Form({ data, onChange, onReset }) {
             onChange={handleChange}
             placeholder="https://www.instagram.com/usuario"
           />
+          {!validations.instagram && <span className={styles.error}>Ingresa una url válida</span>}
         </label>
 
         <button type="button" className={styles.resetButton} onClick={onReset}>
