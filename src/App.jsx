@@ -4,6 +4,9 @@ import { SignaturePreview } from './components/SignaturePreview/SignaturePreview
 import { HtmlOutput } from './components/HtmlOutput/HtmlOutput.jsx';
 import { Buttons } from './components/Buttons/Buttons.jsx';
 import { generateSignatureHtml } from './utils/generateSignatureHtml.js';
+import { IconMoon } from './components/icons/IconMoon.jsx';
+import { IconSun } from './components/icons/IconSun.jsx'
+
 import styles from './App.module.css';
 
 const initialData = {
@@ -57,7 +60,7 @@ export function App() {
           className={styles.themeButton}
           onClick={() => setDarkMode((value) => !value)}
         >
-          {darkMode ? 'Modo claro' : 'Modo oscuro'}
+          {darkMode ? <IconSun width="20px" height="20px" currentColor="#FFF"/> : <IconMoon width="20px" height="20px" currentColor="#000"/>}
         </button>
       </header>
 
