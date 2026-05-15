@@ -1,7 +1,7 @@
 import DOMPurify from 'dompurify'
 import { sanitizeValue, sanitizeUrl } from './sanitize';
 
-const logoUrl = 'https://via.placeholder.com/100x100.png?text=Logo';
+const logoUrl = 'https://cdn-icons-png.flaticon.com/128/739/739249.png';
 const linkedinIcon = 'https://cdn-icons-png.flaticon.com/32/174/174857.png';
 const facebookIcon = 'https://cdn-icons-png.flaticon.com/32/733/733547.png';
 const instagramIcon = 'https://cdn-icons-png.flaticon.com/32/2111/2111463.png';
