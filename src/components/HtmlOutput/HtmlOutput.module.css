@@ -1,0 +1,25 @@
+.outputCard {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text, #0f274a);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 220px;
+  border-radius: 18px;
+  border: 1px solid var(--input-border, #d2d8e2);
+  padding: 16px;
+  resize: vertical;
+  font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;
+  background: var(--output-bg, #f8fafc);
+  color: var(--text, #0f172a);
+  line-height: 1.5;
+}

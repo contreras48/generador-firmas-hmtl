@@ -1,0 +1,23 @@
+.previewCard {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--text, #0f274a);
+}
+
+.previewInner {
+  min-height: 300px;
+  background: var(--preview-bg, #eef4ff);
+  border-radius: 18px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.previewInner table {
+  width: 100%;
+}
