@@ -1,3 +1,5 @@
+import DOMPurify from 'dompurify'
+
 const logoUrl = 'https://via.placeholder.com/100x100.png?text=Logo';
 const linkedinIcon = 'https://cdn-icons-png.flaticon.com/32/174/174857.png';
 const facebookIcon = 'https://cdn-icons-png.flaticon.com/32/733/733547.png';
@@ -5,7 +7,13 @@ const instagramIcon = 'https://cdn-icons-png.flaticon.com/32/2111/2111463.png';
 
 const sanitizeValue = (value) => {
   if (!value) return '';
-  return String(value).trim();
+  return String(value)
+    .trim()
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
 };
 
 export function generateSignatureHtml(data) {
@@ -31,7 +39,7 @@ export function generateSignatureHtml(data) {
     socialLinks.push(`      <a href="${instagram}" target="_blank" style="text-decoration:none;display:inline-block;"><img src="${instagramIcon}" alt="Instagram" width="24" height="24" style="display:block;border:0;" /></a>`);
   }
 
-  return `
+  const html = `
   <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f4f7fb;padding:20px;">
     <tr>
       <td align="center">
@@ -72,4 +80,37 @@ ${socialLinks.length > 0 ? socialLinks.join('\n') : '                          <
       </td>
     </tr>
   </table>`;
+
+  const html = `
+  <table>
+    ...
+  </table>
+`;
+
+  return DOMPurify.sanitize(html, {
+    ALLOWED_TAGS: [
+      'table',
+      'tbody',
+      'tr',
+      'td',
+      'img',
+      'a',
+      'p',
+      'br',
+      'span'
+    ],
+    ALLOWED_ATTR: [
+      'href',
+      'src',
+      'width',
+      'height',
+      'style',
+      'align',
+      'cellpadding',
+      'cellspacing',
+      'border',
+      'target',
+      'valign'
+    ]
+  });
 }
