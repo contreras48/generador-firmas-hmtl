@@ -57,7 +57,7 @@ export function generateSignatureHtml(data) {
                       <tr>
                         <td style="font-size:13px;color:#334155;">Conéctate con nosotros</td>
                         <td align="right" style="font-size:0;">
-${socialLinks.length > 0 ? socialLinks.join('\n') : '                          <span style="font-size:13px;color:#94a3b8;">Sin redes sociales añadidas</span>'}
+${socialLinks.length > 0 ? socialLinks.join('\n') : '<span style="font-size:13px;color:#94a3b8;">Sin redes sociales añadidas</span>'}
                         </td>
                       </tr>
                     </table>
@@ -94,7 +94,9 @@ ${socialLinks.length > 0 ? socialLinks.join('\n') : '                          <
       'cellspacing',
       'border',
       'target',
-      'valign'
+      'valign',
+      'alt',
+      'colspan'
     ]
   });
 }
