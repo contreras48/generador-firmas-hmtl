@@ -36,7 +36,7 @@ Asegúrate de agregar las imágenes al repositorio y actualizar las rutas si es 
 ## Clonar el repositorio
 
 ```bash
-git clone https://github.com/contreras48/generador-de-firmas-hmtl.git
+git clone https://github.com/contreras48/generador-firmas-hmtl.git
 cd generador-firmas-html
 ```
 
