@@ -2,6 +2,7 @@
   margin: 0;
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background: #f4f7fb;
+  transition: all 0.5s ease;
 }
 
 :global(body.dark-theme) {
@@ -27,6 +28,7 @@
   --output-bg: #f8fafc;
   --toast-bg: #0f766e;
   --toast-text: #f8fafc;
+  --button-hover: #f1f5f9;
 }
 
 .darkMode {
@@ -44,6 +46,7 @@
   --output-bg: #0f172a;
   --toast-bg: #14b8a6;
   --toast-text: #f8fafc;
+  --button-hover: #2B3748;
 }
 
 .header {
@@ -101,11 +104,14 @@
   border-radius: 999px;
   padding: 16px;
   font-weight: 700;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s ease;
 }
 
 .themeButton:hover {
-  background: #f1f5f9;
+  background: var(--button-hover);
 }
 
 @media (max-width: 960px) {
